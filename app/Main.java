@@ -1,6 +1,7 @@
 // Didn't use any kind of AI tool for this project .
 // I wanted to make micro level decisions .
 // Didn't use any package managers or third party stuff .
+// Mainly focused on the happy path
 
 import java.math.BigDecimal;
 import java.util.Scanner;
