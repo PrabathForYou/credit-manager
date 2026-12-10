@@ -1,13 +1,13 @@
 public class StartupRule implements CreditRule {
     @Override
-    // Used separate class for rules .strategy behavior pattern because there were multiple rules
-    public String execute(Business businessObj) {
-        if (businessObj.getNumberOfOverdueInvoices() > 60) {
-            return "Overdued more that 60 days";
-        } else if (businessObj.getYearsInBusiness() < 1) {
-            return "Business is younger than 1 year";
+    // Implements a credit rule using the Strategy pattern.
+    public String execute(Business business) {
+        if (business.getNumberOfOverdueInvoices() > 60) {
+            return "Business has more than 60 overdue invoices";
+        } else if (business.getYearsInBusiness() < 1) {
+            return "Business is less than 1 year old";
         } else {
-            return "Approved of amount : " + businessObj.getRequestingAmount();
+            return "Approved amount: " + business.getRequestingAmount();
         }
     }
 }

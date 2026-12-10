@@ -11,23 +11,23 @@ public class TestRunner {
     }
 
     private static void approvesEligibleBusiness() {
-        assertDecision("Eligible business", 5, 0, "Approved of amount : 1000.00");
+        assertDecision("Eligible business", 5, 0, "Approved amount: 1000.00");
     }
 
     private static void rejectsTooManyOverdueInvoices() {
-        assertDecision("Too many overdue invoices", 5, 61, "Overdued more that 60 days");
+        assertDecision("Too many overdue invoices", 5, 61, "Business has more than 60 overdue invoices");
     }
 
     private static void rejectsBusinessYoungerThanOneYear() {
-        assertDecision("Young business", 0, 0, "Business is younger than 1 year");
+        assertDecision("Young business", 0, 0, "Business is less than 1 year old");
     }
 
     private static void approvesAtThresholds() {
-        assertDecision("Threshold values", 1, 60, "Approved of amount : 1000.00");
+        assertDecision("Threshold values", 1, 60, "Approved amount: 1000.00");
     }
 
     private static void checksOverdueInvoicesBeforeBusinessAge() {
-        assertDecision("Rejection priority", 0, 61, "Overdued more that 60 days");
+        assertDecision("Rejection priority", 0, 61, "Business has more than 60 overdue invoices");
     }
 
     private static void assertDecision(String testName, int yearsInBusiness,
